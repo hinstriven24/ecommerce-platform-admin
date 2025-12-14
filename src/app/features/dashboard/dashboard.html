@@ -1,0 +1,53 @@
+<div class="dashboard">
+      <h1 class="page-title">{{title}}</h1>
+      
+      <!-- 统计卡片 -->
+      <div class="stats-grid">
+        <div class="stat-card" *ngFor="let stat of stats">
+          <div class="stat-header">
+            <h3>{{stat.label}}</h3>
+            <span class="trend" [class.positive]="stat.trend > 0" 
+                  [class.negative]="stat.trend < 0">
+              {{stat.trend > 0 ? '+' : ''}}{{stat.trend}}%
+            </span>
+          </div>
+          <div class="stat-value">{{stat.value}}</div>
+          <div class="stat-desc">{{stat.description}}</div>
+        </div>
+      </div>
+
+      <!-- 图表区域 -->
+      <div class="charts-section">
+        <div class="chart-container">
+          <h3>销售趋势</h3>
+          <div class="chart-placeholder">
+            <canvas #salesChart></canvas>
+          </div>
+        </div>
+        
+        <div class="chart-container">
+          <h3>热销商品TOP 10</h3>
+          <div class="top-products">
+            <div *ngFor="let product of topProducts; let i = index" class="product-item">
+              <span class="rank">{{i + 1}}</span>
+              <span class="name">{{product.name}}</span>
+              <span class="sales">{{product.sales}} 件</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 待办事项 -->
+      <div class="todo-section">
+        <h3>待办事项</h3>
+        <div class="todo-list">
+          <div *ngFor="let task of pendingTasks" class="todo-item">
+            <input type="checkbox" [checked]="task.completed">
+            <span [class.completed]="task.completed">{{task.title}}</span>
+            <span class="priority" [class]="'priority-' + task.priority">
+              {{task.priority}}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>

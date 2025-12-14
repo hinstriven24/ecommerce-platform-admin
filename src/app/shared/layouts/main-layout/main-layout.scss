@@ -1,0 +1,60 @@
+.admin-container {
+      display: flex;
+      height: 100vh;
+      background: #f5f5f5;
+    }
+    .sidebar {
+      width: 250px;
+      background: #2c3e50;
+      color: white;
+    }
+    .logo {
+      padding: 20px;
+      text-align: center;
+      border-bottom: 1px solid #34495e;
+    }
+    .nav-menu ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .nav-menu li a {
+      display: flex;
+      align-items: center;
+      padding: 15px 20px;
+      color: #ecf0f1;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+    .nav-menu li a:hover,
+    .nav-menu li a.active {
+      background: #34495e;
+    }
+    .icon { margin-right: 10px; }
+    .text { flex: 1; }
+    .badge {
+      background: #e74c3c;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 12px;
+    }
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      background: white;
+      padding: 0 20px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #eee;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .content-area {
+      flex: 1;
+      padding: 20px;
+      overflow: auto;
+    }

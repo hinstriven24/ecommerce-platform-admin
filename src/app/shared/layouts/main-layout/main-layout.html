@@ -1,0 +1,37 @@
+<div class="admin-container">
+      <!-- 侧边栏 -->
+      <aside class="sidebar">
+        <div class="logo">
+          <h2>电商后台</h2>
+        </div>
+        <nav class="nav-menu">
+          <ul>
+            <li *ngFor="let item of menuItems" 
+                [class.active]="item.path === currentRoute">
+              <a [routerLink]="item.path" routerLinkActive="active">
+                <span class="icon">{{item.icon}}</span>
+                <span class="text">{{item.title}}</span>
+                <span *ngIf="item.badge" class="badge">{{item.badge}}</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- 主内容区 -->
+      <div class="main-content">
+        <!-- 顶部栏 -->
+        <header class="topbar">
+          <div class="breadcrumb">{{currentTitle}}</div>
+          <div class="user-info">
+            <span>管理员</span>
+            <button (click)="logout()">退出</button>
+          </div>
+        </header>
+
+        <!-- 内容区域 -->
+        <main class="content-area">
+          <router-outlet></router-outlet>
+        </main>
+      </div>
+    </div>

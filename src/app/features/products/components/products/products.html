@@ -1,0 +1,130 @@
+<div class="products-page">
+      <div class="page-header">
+        <h1>商品管理</h1>
+        <button class="btn-primary" (click)="addProduct()">
+          <span>+</span> 添加商品
+        </button>
+      </div>
+
+      <!-- 搜索和筛选 -->
+      <div class="filters-section">
+        <div class="search-box">
+          <input 
+            type="text" 
+            [(ngModel)]="searchKeyword"
+            (input)="onSearch()"
+            placeholder="搜索商品名称..."
+          >
+        </div>
+        
+        <div class="filter-options">
+          <select [(ngModel)]="selectedCategory" (change)="filterProducts()">
+            <option value="">全部分类</option>
+            <option *ngFor="let cat of categories" [value]="cat">{{cat}}</option>
+          </select>
+          
+          <select [(ngModel)]="selectedStatus" (change)="filterProducts()">
+            <option value="">全部状态</option>
+            <option value="上架">上架</option>
+            <option value="下架">下架</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 商品表格 -->
+      <div class="products-table">
+        <table>
+          <thead>
+            <tr>
+              <th>
+                <input type="checkbox" [(ngModel)]="selectAll" (change)="toggleSelectAll()">
+              </th>
+              <th>商品ID</th>
+              <th>商品名称</th>
+              <th>分类</th>
+              <th>价格</th>
+              <th>库存</th>
+              <th>状态</th>
+              <th>创建时间</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let product of displayedProducts">
+              <td>
+                <input 
+                  type="checkbox" 
+                  [checked]="selectedIds.has(product.id)"
+                  (change)="toggleSelect(product.id)"
+                >
+              </td>
+              <td>{{product.id}}</td>
+              <td>{{product.name}}</td>
+              <td>
+                <span class="category-badge">{{product.category}}</span>
+              </td>
+              <td>¥{{product.price}}</td>
+              <td>
+                <span [class]="product.stock <= 10 ? 'low-stock' : ''">
+                  {{product.stock}}
+                </span>
+              </td>
+              <td>
+                <span [class]="'status-' + product.status">
+                  {{product.status}}
+                </span>
+              </td>
+              <td>{{product.createdAt}}</td>
+              <td class="actions">
+                <button class="btn-sm btn-edit" (click)="editProduct(product)">编辑</button>
+                <button class="btn-sm btn-view" (click)="viewProduct(product)">查看</button>
+                <button 
+                  class="btn-sm" 
+                  [class.btn-danger]="product.status === '上架'"
+                  [class.btn-success]="product.status === '下架'"
+                  (click)="toggleStatus(product)"
+                >
+                  {{product.status === '上架' ? '下架' : '上架'}}
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 批量操作 -->
+      <div class="batch-actions" *ngIf="selectedIds.size > 0">
+        <span>已选择 {{selectedIds.size}} 个商品</span>
+        <button class="btn-danger" (click)="batchDelete()">批量删除</button>
+        <button class="btn-secondary" (click)="batchUpdateStatus('上架')">批量上架</button>
+        <button class="btn-secondary" (click)="batchUpdateStatus('下架')">批量下架</button>
+      </div>
+
+      <!-- 分页 -->
+      <div class="pagination">
+        <div class="pagination-info">
+          显示 {{(currentPage - 1) * pageSize + 1}}-{{endIndex}} 条，共 {{total}} 条
+        </div>
+        <div class="pagination-controls">
+          <button 
+            [disabled]="currentPage === 1" 
+            (click)="changePage(currentPage - 1)"
+          >
+            上一页
+          </button>
+          <button 
+            *ngFor="let page of getPageNumbers()"
+            [class.active]="page === currentPage"
+            (click)="changePage(page)"
+          >
+            {{page}}
+          </button>
+          <button 
+            [disabled]="currentPage === totalPages" 
+            (click)="changePage(currentPage + 1)"
+          >
+            下一页
+          </button>
+        </div>
+      </div>
+    </div>
